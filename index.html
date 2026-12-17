@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MEHDI PREDICTOR PRO 🇩🇿 | المتنبئ بالذكاء الاصطناعي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05080b;
+      --card: #0c1218;
+      --border: rgba(34, 197, 94, 0.28);
+      --green: #22c55e;
+      --green-bright: #4ade80;
+      --gold: #facc15;
+      --red: #ef4444;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #0a1f16 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .mono { font-family: 'Share Tech Mono', monospace; }
+    .glow-text { text-shadow: 0 0 14px rgba(34, 197, 94, 0.55); }
+    .cursor::after { content: "_"; animation: blink 1s step-end infinite; color: var(--green-bright); }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes scan { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 16px; }
+    .hidden { display: none !important; }
+
+    /* Landing screen */
+    #landing-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    .dz-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid var(--border);
+      color: var(--green-bright);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 1.4s infinite;
+    }
+    .hero-title {
+      font-size: clamp(28px, 6vw, 48px);
+      font-weight: 900;
+      line-height: 1.2;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .hero-sub {
+      color: var(--green-bright);
+      font-size: 15px;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+    .id-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+    }
+    .id-box label {
+      display: block;
+      text-align: right;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .id-input {
+      width: 100%;
+      background: #060a0e;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: 13px 14px;
+      color: #fff;
+      font-size: 17px;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+      direction: ltr;
+    }
+    .id-input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18); }
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #03130a;
+      background: linear-gradient(135deg, #22c55e 0%, #4ade80 100%);
+      box-shadow: 0 8px 25px rgba(34, 197, 94, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Main dashboard */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .brand-mini { font-weight: 900; font-size: 17px; color: var(--green-bright); display: flex; align-items: center; gap: 8px; }
+    .user-chip {
+      font-size: 13px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      color: #fff;
+    }
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Live Feed */
+    .feed-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 22px;
+    }
+    .feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .badge-live {
+      background: #dc2626;
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      animation: pulse 1.5s infinite;
+    }
+    .feed-list {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .feed-list::-webkit-scrollbar { display: none; }
+    .winner-card {
+      flex: 0 0 auto;
+      background: #070d12;
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 190px;
+      animation: slideIn 0.35s ease;
+    }
+    .winner-name { font-size: 13px; font-weight: 700; color: #fff; }
+    .winner-game { font-size: 11px; color: var(--muted); }
+    .winner-amt { font-size: 15px; font-weight: 900; color: var(--green-bright); margin-top: 2px; direction: ltr; text-align: right; }
+
+    /* Games Grid */
+    .section-title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .game-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--green);
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.2);
+    }
+    .game-card.vip { border-color: rgba(250, 204, 21, 0.5); }
+    .game-img-wrap { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #070b10; }
+    .game-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ai-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(5, 8, 11, 0.85);
+      border: 1px solid var(--green);
+      color: var(--green-bright);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+    .game-card.vip .ai-badge { border-color: var(--gold); color: var(--gold); }
+    .game-body { padding: 14px; text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .game-title { font-size: 18px; font-weight: 900; color: #fff; margin-bottom: 4px; }
+    .game-desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .btn-card {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+      color: #03130a;
+    }
+    .game-card.vip .btn-card { background: linear-gradient(135deg, #eab308 0%, #facc15 100%); }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      background: #0a0f14;
+      border: 2px solid var(--red);
+      box-shadow: 0 0 36px rgba(239, 68, 68, 0.35);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+      position: relative;
+      animation: slideIn 0.25s ease;
+    }
+    .modal-box.scanning {
+      border-color: var(--green);
+      box-shadow: 0 0 36px rgba(34, 197, 94, 0.3);
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(148, 163, 184, 0.15);
+      border: none;
+      color: #cbd5e1;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .status-tag {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid var(--red);
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .modal-title { font-size: 22px; font-weight: 900; color: #fff; margin-bottom: 10px; }
+    .modal-text { font-size: 14px; line-height: 1.7; color: #cbd5e1; margin-bottom: 14px; }
+    .highlight-box {
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #dcfce7;
+    }
+    .promo-chip {
+      display: inline-block;
+      background: #05080b;
+      border: 1px dashed var(--gold);
+      color: var(--gold);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+    .modal-actions { display: flex; flex-direction: column; gap: 10px; }
+    .btn-link {
+      display: block;
+      text-decoration: none;
+      text-align: center;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .btn-deposit {
+      background: linear-gradient(135deg, #22c55e 0%, #4ade80 100%);
+      color: #03130a;
+    }
+    .btn-bot {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid #38bdf8;
+      color: #e0f2fe;
+    }
+    .progress-bar {
+      width: 100%; height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; margin: 16px 0 10px;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #16a34a, #4ade80); transition: width 0.25s linear;
+    }
+    .footer-note {
+      text-align: center; font-size: 12px; color: #64748b; padding: 14px 0 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LANDING SCREEN -->
+  <section id="landing-page">
+    <div class="dz-pill"><span class="live-dot"></span> سيرفر الجزائر 1xBet متصل — 97% AI 🇩🇿</div>
+    <h1 class="hero-title glow-text">MEHDI PREDICTOR PRO<span class="cursor"></span></h1>
+    <p class="hero-sub mono">// نظام توقع الإشارات بالذكاء الاصطناعي — الجزائر //</p>
+
+    <div class="id-box">
+      <label for="account-id">أدخل معرّف حسابك في 1xBet (Account ID):</label>
+      <input id="account-id" class="id-input mono" type="tel" inputmode="numeric" maxlength="14" placeholder="مثال: 1916681591" />
+      <button id="enter-btn" class="btn-primary">🚀 الدخول والحصول على الإشارات</button>
+    </div>
+
+    <div class="trust-row">
+      <span>✅ 1xBet فقط</span>
+      <span>💳 BaridiMob / CCP / Edahabia</span>
+      <span>🎁 كود: <b class="mono" style="color:var(--gold)">ZAH122</b></span>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <main id="app-container" class="container hidden">
+    <header class="topbar">
+      <div class="brand-mini"><span class="live-dot"></span> MEHDI PREDICTOR PRO 🇩🇿</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span id="active-id-chip" class="user-chip mono">ID: CONNECTED</span>
+        <button id="logout-btn" class="btn-logout">خروج</button>
+      </div>
+    </header>
+
+    <!-- LIVE FEED -->
+    <section class="feed-wrap">
+      <div class="feed-header">
+        <span>🏆 آخر أرباح فريق مهدي فالجزائر (DZD)</span>
+        <span class="badge-live">مباشر LIVE</span>
+      </div>
+      <div id="live-feed" class="feed-list"></div>
+    </section>
+
+    <!-- GAMES GRID -->
+    <h2 class="section-title">⚡ اختر اللعبة لتفعيل الإشارات</h2>
+    <section class="games-grid">
+      <article class="game-card" onclick="openGame('AVIATOR')">
+        <div class="game-img-wrap">
+          <img src="assets/aviator_pro_dz.jpg" alt="Aviator Predictor Pro" loading="lazy" />
+          <span class="ai-badge">97% AI</span>
+        </div>
+        <div class="game-body">
+          <div>
+            <h3 class="game-title">متنبئ AVIATOR</h3>
+            <p class="game-desc">توقّع لحظة الطيران والمضاعف بدقة عالية</p>
+          </div>
+          <button class="btn-card">تفعيل الإشارات</button>
+        </div>
+      </article>
+
+      <article class="game-card" onclick="openGame('MINES')">
+        <div class="game-img-wrap">
+          <img src="assets/mines_pro_dz.jpg" alt="Mines Predictor Pro" loading="lazy" />
+          <span class="ai-badge">96% AI</span>
+        </div>
+        <div class="game-body">
+          <div>
+            <h3 class="game-title">متنبئ MINES</h3>
+            <p class="game-desc">كشف الخانات الآمنة والنجوم قبل الضغط</p>
+          </div>
+          <button class="btn-card">تفعيل الإشارات</button>
+        </div>
+      </article>
+
+      <article class="game-card" onclick="openGame('APPLE OF FORTUNE')">
+        <div class="game-img-wrap">
+          <img src="assets/apple_fortune_dz.jpg" alt="Apple of Fortune Predictor Pro" loading="lazy" />
+          <span class="ai-badge">95% AI</span>
+        </div>
+        <div class="game-body">
+          <div>
+            <h3 class="game-title">APPLE OF FORTUNE</h3>
+            <p class="game-desc">تحديد مسار التفاح الرابح خطوة بخطوة</p>
+          </div>
+          <button class="btn-card">تفعيل الإشارات</button>
+        </div>
+      </article>
+
+      <article class="game-card" onclick="openGame('CHICKEN ROAD')">
+        <div class="game-img-wrap">
+          <img src="assets/chicken_road_dz.jpg" alt="Chicken Road Predictor Pro" loading="lazy" />
+          <span class="ai-badge">96% AI</span>
+        </div>
+        <div class="game-body">
+          <div>
+            <h3 class="game-title">CHICKEN ROAD</h3>
+            <p class="game-desc">حساب الخطوات الآمنة وأعلى المضاعفات</p>
+          </div>
+          <button class="btn-card">تفعيل الإشارات</button>
+        </div>
+      </article>
+
+      <article class="game-card" onclick="openGame('PENALTY')">
+        <div class="game-img-wrap">
+          <img src="assets/penalty_pro_dz.jpg" alt="Penalty Predictor Pro" loading="lazy" />
+          <span class="ai-badge">95% AI</span>
+        </div>
+        <div class="game-body">
+          <div>
+            <h3 class="game-title">PENALTY SHOOTOUT</h3>
+            <p class="game-desc">تحديد زاوية التسديد المضمونة ضد الحارس</p>
+          </div>
+          <button class="btn-card">تفعيل الإشارات</button>
+        </div>
+      </article>
+
+      <article class="game-card vip" onclick="openGame('VIP ALL GAMES')">
+        <div class="game-img-wrap">
+          <img src="assets/predictor_dashboard_dz.jpg" alt="Mehdi Predictor Pro VIP" loading="lazy" />
+          <span class="ai-badge">99% VIP</span>
+        </div>
+        <div class="game-body">
+          <div>
+            <h3 class="game-title" style="color:var(--gold)">حزمة VIP الكاملة</h3>
+            <p class="game-desc">كل الألعاب + إشارات مهدي المباشرة بدون حدود</p>
+          </div>
+          <button class="btn-card">فتح الوصول VIP</button>
+        </div>
+      </article>
+    </section>
+
+    <p class="footer-note">MEHDI PREDICTOR PRO 🇩🇿 • يعمل حصرياً مع حسابات 1xBet المسجلة بكود ZAH122</p>
+  </main>
+
+  <!-- MODAL (SCANNING -> ACTIVATION REQUIRED) -->
+  <div id="modal" class="modal-overlay hidden" onclick="if(event.target===this) closeModal()">
+    <!-- Scanning state -->
+    <div id="modal-scan" class="modal-box scanning">
+      <div class="status-tag" style="background:rgba(34,197,94,0.15);border-color:var(--green);color:var(--green-bright)">جاري الفحص</div>
+      <h3 id="scan-game-title" class="modal-title">ربط سيرفر الإشارات...</h3>
+      <p id="scan-status" class="modal-text mono">Connecting to 1xBet Algeria node...</p>
+      <div class="progress-bar"><div id="scan-fill" class="progress-fill"></div></div>
+    </div>
+
+    <!-- Activation required state -->
+    <div id="modal-paywall" class="modal-box hidden">
+      <button class="modal-close" onclick="closeModal()" aria-label="إغلاق">×</button>
+      <div class="status-tag">⚠️ تفعيل الرصيد مطلوب</div>
+      <h3 class="modal-title">حسابك مربوط — باقي خطوة التفعيل!</h3>
+      <p class="modal-text">
+        باش تتفعّل إشارات <b id="paywall-game" style="color:#fff">AVIATOR</b> على حسابك في <b>1xBet</b>، السيرفر يطلب يكون رصيدك على الأقل
+        <b style="color:var(--gold)">850 دينار جزائري (850 DZD)</b>.
+      </p>
+      <div class="highlight-box">
+        ✅ <b>100% من دراهمك تبقى في حسابك الخاص في 1xBet</b> وتقدر تسحبها في أي وقت عبر <b>BaridiMob / CCP / Edahabia</b>.<br/>
+        🎁 شحن <b>2,000 DZD</b> فأكثر يعطيك بونص <b>+100%</b> مع الكود
+        <span class="promo-chip mono" onclick="copyPromo(this)" title="اضغط للنسخ">ZAH122</span>
+      </div>
+      <div class="modal-actions">
+        <a class="btn-link btn-deposit" href="https://reffpa.com/L?tag=d_5507926m_1264c_&site=5507926&ad=1264&r=registration" target="_blank" rel="noopener noreferrer">
+          💳 شحن حساب 1xBet الآن (850 DZD+)
+        </a>
+        <a class="btn-link btn-bot" href="https://t.me/MehdiPredictor_bot" target="_blank" rel="noopener noreferrer">
+          📩 أرسلت الإيداع؟ ابعث سكرين لمهدي في البوت
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WINNERS = [
+      { name: "كريم — وهران", game: "Aviator 4.53x", amt: "+38,500 DZD" },
+      { name: "أمين — الجزائر العاصمة", game: "Mines 5x5", amt: "+64,200 DZD" },
+      { name: "ياسين — قسنطينة", game: "Aviator 6.77x", amt: "+112,000 DZD" },
+      { name: "سفيان — سطيف", game: "Apple of Fortune", amt: "+29,400 DZD" },
+      { name: "نبيل — عنابة", game: "Chicken Road", amt: "+85,000 DZD" },
+      { name: "بلال — البليدة", game: "Penalty", amt: "+41,800 DZD" },
+      { name: "رضا — تلمسان", game: "Aviator 3.92x", amt: "+53,600 DZD" },
+      { name: "وليد — بجاية", game: "Mines", amt: "+74,000 DZD" }
+    ];
+
+    const landing = document.getElementById("landing-page");
+    const app = document.getElementById("app-container");
+    const idInput = document.getElementById("account-id");
+    const idChip = document.getElementById("active-id-chip");
+    const feedEl = document.getElementById("live-feed");
+    const modal = document.getElementById("modal");
+    const modalScan = document.getElementById("modal-scan");
+    const modalPaywall = document.getElementById("modal-paywall");
+
+    let feedIdx = 0;
+    function renderFeed() {
+      feedEl.innerHTML = "";
+      for (let i = 0; i < 5; i++) {
+        const w = WINNERS[(feedIdx + i) % WINNERS.length];
+        const card = document.createElement("div");
+        card.className = "winner-card";
+        card.innerHTML = `<div class="winner-name">${w.name}</div><div class="winner-game">${w.game}</div><div class="winner-amt">${w.amt}</div>`;
+        feedEl.appendChild(card);
+      }
+      feedIdx = (feedIdx + 1) % WINNERS.length;
+    }
+
+    function enterApp() {
+      const rawId = (idInput.value || "").replace(/\D/g, "");
+      if (rawId) {
+        localStorage.setItem("mehdi_1xbet_id", rawId);
+        idChip.textContent = "ID: " + rawId;
+      } else {
+        idChip.textContent = "1xBet DZ • READY";
+      }
+      landing.classList.add("hidden");
+      app.classList.remove("hidden");
+      renderFeed();
+    }
+
+    document.getElementById("enter-btn").addEventListener("click", enterApp);
+    idInput.addEventListener("keydown", (e) => { if (e.key === "Enter") enterApp(); });
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      app.classList.add("hidden");
+      landing.classList.remove("hidden");
+    });
+
+    const savedId = localStorage.getItem("mehdi_1xbet_id");
+    if (savedId) idInput.value = savedId;
+
+    setInterval(() => {
+      if (!app.classList.contains("hidden")) renderFeed();
+    }, 4500);
+
+    let scanTimer = null;
+    function openGame(gameName) {
+      modal.classList.remove("hidden");
+      modalScan.classList.remove("hidden");
+      modalPaywall.classList.add("hidden");
+      document.getElementById("scan-game-title").textContent = "تفعيل " + gameName + "...";
+      document.getElementById("paywall-game").textContent = gameName;
+
+      const fill = document.getElementById("scan-fill");
+      const status = document.getElementById("scan-status");
+      fill.style.width = "10%";
+      status.textContent = "جاري الاتصال بسيرفر 1xBet الجزائر...";
+
+      const steps = [
+        [40, "التحقق من ربط الكود ZAH122..."],
+        [75, "فحص رصيد الحساب (الحد الأدنى 850 DZD)..."],
+        [100, "الرصيد أقل من 850 DZD — مطلوب التفعيل"]
+      ];
+      let step = 0;
+      clearInterval(scanTimer);
+      scanTimer = setInterval(() => {
+        if (step < steps.length) {
+          fill.style.width = steps[step][0] + "%";
+          status.textContent = steps[step][1];
+          step++;
+        } else {
+          clearInterval(scanTimer);
+          modalScan.classList.add("hidden");
+          modalPaywall.classList.remove("hidden");
+        }
+      }, 550);
+    }
+
+    function closeModal() {
+      clearInterval(scanTimer);
+      modal.classList.add("hidden");
+    }
+
+    function copyPromo(el) {
+      if (navigator.clipboard) navigator.clipboard.writeText("ZAH122").catch(() => {});
+      const prev = el.textContent;
+      el.textContent = "تم النسخ ✓";
+      setTimeout(() => { el.textContent = prev; }, 1400);
+    }
+  </script>
+</body>
+</html>
